@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed - LuxeMart</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .confirmation-container {
+            max-width: 600px;
+            margin: 4rem auto;
+            text-align: center;
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 0.5rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            color: var(--success-color);
+            margin-bottom: 1.5rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: var(--text-color);
+            margin-bottom: 1rem;
+        }
+
+        .order-id {
+            color: var(--light-text);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .order-details {
+            text-align: left;
+            margin: 2rem 0;
+            padding: 2rem;
+            background: #f9fafb;
+            border-radius: 0.5rem;
+        }
+
+        .back-home {
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <div class="container navbar">
+            <a href="index.html" class="logo">LUXEMART</a>
+        </div>
+    </header>
+
+    <!-- Content -->
+    <div class="container confirmation-container">
+        <div class="success-icon">✓</div>
+        <h1>Thank you for your order!</h1>
+        <p class="order-id">Order ID: <span id="order-id-display">#12345</span></p>
+        <p>We've received your order and will begin processing it right away.</p>
+
+        <div class="order-details">
+            <h3>Order Details</h3>
+            <p><strong>Status:</strong> Processing</p>
+            <p><strong>Total Amount:</strong> <span id="order-total-display">$0.00</span></p>
+            <p><strong>Date:</strong> <span id="order-date-display"></span></p>
+        </div>
+
+        <a href="index.html" class="btn btn-primary back-home">Continue Shopping</a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-bottom">
+            <p>&copy; 2024 LuxeMart. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const orderData = JSON.parse(localStorage.getItem('lastOrder'));
+
+            if (orderData) {
+                document.getElementById('order-id-display').textContent = '#' + orderData.id;
+                document.getElementById('order-total-display').textContent = '$' + orderData.total.toFixed(2);
+                document.getElementById('order-date-display').textContent = orderData.date;
+
+                // Optional: Clear last order after displaying
+                // localStorage.removeItem('lastOrder'); 
+            } else {
+                // If accessed directly without order
+                document.querySelector('.confirmation-container').innerHTML = `
+                    <h1>No recent order found.</h1>
+                    <a href="index.html" class="btn btn-primary back-home">Start Shopping</a>
+                `;
+            }
+        });
+    </script>
+</body>
+
+</html>

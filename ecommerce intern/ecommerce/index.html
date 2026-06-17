@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern E-Commerce Store</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <div class="container navbar">
+            <a href="index.html" class="logo">LUXEMART</a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="products.html">Shop</a></li>
+                <li><a href="categories.html">Categories</a></li> <!-- TODO: Create categories.html? Or just link to products -->
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <div class="nav-icons">
+                <a href="search.html">🔍</a>
+                <a href="cart.html" class="cart-icon">
+                    🛒
+                    <span class="cart-count">0</span>
+                </a>
+                <div class="mobile-menu-btn">☰</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="slider">
+            <!-- Slide 1 -->
+            <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80');">
+                <div class="slide-content">
+                    <h2>New Season Arrivals</h2>
+                    <p>Check out all the trends</p>
+                    <a href="products.html" class="btn btn-primary">Shop Now</a>
+                </div>
+            </div>
+            <!-- Slide 2 -->
+             <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80');">
+                <div class="slide-content">
+                    <h2>Exclusive Collection</h2>
+                    <p>Get up to 30% off on new items</p>
+                    <a href="products.html" class="btn btn-primary">Discover More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="container">
+        <h2 class="section-title">Shop by Category</h2>
+        <div class="categories-grid" id="categories-container">
+            <!-- Categories injected via JS -->
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="container">
+        <h2 class="section-title">Latest Products</h2>
+        <div class="products-grid" id="products-container">
+            <!-- Products injected via JS -->
+        </div>
+        <div style="text-align: center; margin-bottom: 4rem;">
+            <a href="products.html" class="btn btn-secondary">View All Products</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🚚</div>
+                <h3>Free Shipping</h3>
+                <p>On all orders over $100</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Secure Payment</h3>
+                <p>100% secure payment</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">↩️</div>
+                <h3>Easy Returns</h3>
+                <p>30 day money back guarantee</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3>24/7 Support</h3>
+                <p>Dedicated support team</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div>
+                <a href="index.html" class="footer-logo">LUXEMART</a>
+                <p>Premium e-commerce destination for quality products and exceptional service.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link">f</a>
+                    <a href="#" class="social-link">t</a>
+                    <a href="#" class="social-link">in</a>
+                </div>
+            </div>
+            
+            <ul class="footer-links">
+                <li><h4>Quick Links</h4></li>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Shop</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <ul class="footer-links">
+                <li><h4>Customer Service</h4></li>
+                <li><a href="#">FAQ</a></li>
+                <li><a href="#">Shipping Policy</a></li>
+                <li><a href="#">Returns & Exchanges</a></li>
+                <li><a href="#">Terms of Service</a></li>
+            </ul>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 LuxeMart. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Home Page Specific Logic
+        
+        // 1. Render Categories
+        const catContainer = document.getElementById('categories-container');
+        categories.forEach(cat => {
+            const catCard = document.createElement('div');
+            catCard.className = 'category-card';
+            catCard.onclick = () => window.location.href = `products.html?category=${cat.name}`;
+            catCard.innerHTML = `
+                <img src="${cat.image}" alt="${cat.name}">
+                <div class="category-overlay">
+                    <h3>${cat.name}</h3>
+                </div>
+            `;
+            catContainer.appendChild(catCard);
+        });
+
+        // 2. Render Featured Products (First 4)
+        const prodContainer = document.getElementById('products-container');
+        products.slice(0, 4).forEach(prod => {
+            const prodCard = document.createElement('div');
+            prodCard.className = 'product-card';
+            prodCard.innerHTML = `
+                <div class="product-image">
+                    <img src="${prod.image}" alt="${prod.name}">
+                    <div class="product-actions">
+                        <button class="btn btn-primary" onclick="addToCart(${prod.id})">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <div class="product-category">${prod.category}</div>
+                        <h3 class="product-title">${prod.name}</h3>
+                        <div class="product-rating">★ ${prod.rating}</div>
+                    </div>
+                    <div class="price-box">
+                        <span class="product-price">$${prod.price}</span>
+                        ${prod.originalPrice > 0 ? `<span class="original-price">$${prod.originalPrice}</span>` : ''}
+                    </div>
+                </div>
+            `;
+            prodContainer.appendChild(prodCard);
+        });
+
+        // 3. Simple Slider Logic
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+        
+        setInterval(() => {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }, 5000); // Change slide every 5 seconds
+
+    </script>
+</body>
+</html>

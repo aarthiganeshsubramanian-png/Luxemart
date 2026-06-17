@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - LuxeMart</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .product-details-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 2rem;
+            margin-bottom: 4rem;
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 0.5rem;
+        }
+
+        .product-gallery {
+            border-radius: 0.5rem;
+            overflow: hidden;
+            background: #f9fafb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .detail-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-category {
+            color: var(--light-text);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .detail-price {
+            font-size: 2rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .detail-original-price {
+            font-size: 1.25rem;
+            color: var(--light-text);
+            text-decoration: line-through;
+            font-weight: 400;
+            display: none;
+            /* Hidden by default */
+        }
+
+        .description {
+            color: var(--text-color);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .qty-input {
+            width: 80px;
+            padding: 0.75rem;
+            font-size: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.375rem;
+            text-align: center;
+        }
+
+        .related-section {
+            margin-top: 4rem;
+        }
+
+        @media(max-width: 768px) {
+            .product-details-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <div class="container navbar">
+            <a href="index.html" class="logo">LUXEMART</a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html" class="active">Shop</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <div class="nav-icons">
+                <a href="search.html">🔍</a>
+                <a href="cart.html" class="cart-icon">
+                    🛒
+                    <span class="cart-count">0</span>
+                </a>
+                <div class="mobile-menu-btn">☰</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Product Details -->
+    <div class="container product-details-container">
+
+        <div class="product-gallery">
+            <img id="product-image" src="" alt="Product Image">
+        </div>
+
+        <div class="detail-content">
+            <div id="product-category" class="detail-category">Category</div>
+            <h1 id="product-name">Product Name</h1>
+            <div id="product-rating" style="color: var(--accent-color); margin-bottom: 1rem;">★★★★☆</div>
+
+            <div class="detail-price">
+                <span id="product-price">$0.00</span>
+                <span id="product-original-price" class="detail-original-price">$0.00</span>
+            </div>
+
+            <p id="product-description" class="description">
+                Product description goes here.
+            </p>
+
+            <div class="actions">
+                <input type="number" id="product-qty" class="qty-input" value="1" min="1">
+                <button id="add-to-cart-btn" class="btn btn-primary" style="flex: 1;">Add to Cart</button>
+            </div>
+
+            <div class="feature-card"
+                style="padding: 1rem; text-align: left; display: flex; gap: 1rem; align-items: center;">
+                <div style="font-size: 1.5rem;">🚚</div>
+                <div>
+                    <strong>Free Delivery</strong><br>
+                    <small>Enter your postal code for delivery availability</small>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Related Products -->
+    <section class="container related-section">
+        <h2 class="section-title">Related Products</h2>
+        <div class="products-grid" id="related-products">
+            <!-- Injected via JS -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div>
+                <a href="index.html" class="footer-logo">LUXEMART</a>
+                <p>Premium e-commerce destination for quality products and exceptional service.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link">f</a>
+                    <a href="#" class="social-link">t</a>
+                    <a href="#" class="social-link">in</a>
+                </div>
+            </div>
+
+            <ul class="footer-links">
+                <li>
+                    <h4>Quick Links</h4>
+                </li>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Shop</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <ul class="footer-links">
+                <li>
+                    <h4>Customer Service</h4>
+                </li>
+                <li><a href="#">FAQ</a></li>
+                <li><a href="#">Shipping Policy</a></li>
+                <li><a href="#">Returns & Exchanges</a></li>
+                <li><a href="#">Terms of Service</a></li>
+            </ul>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 LuxeMart. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/product-detail.js"></script>
+</body>
+
+</html>
